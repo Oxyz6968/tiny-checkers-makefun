@@ -13,7 +13,7 @@ after 400 plies is drawn.
 
 ## How it works
 
-  - **Move generation** over the 32 dark squares with precomputed
+- **Move generation** over the 32 dark squares with precomputed
   diagonal-neighbour tables. Because captures are compulsory, quiet moves
   are generated only when no capture exists; multi-jumps are built by
   depth-first search with make/unmake, removing each jumped piece as it is
