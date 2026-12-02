@@ -12,28 +12,28 @@ move, 40 plies without a capture draw at once, and a game still running
 after 400 plies is drawn.
 
 ## How it works
-
+  
 - **Move generation** over the 32 dark squares with precomputed
-diagonal-neighbour tables. Because captures are compulsory, quiet moves
-are generated only when no capture exists; multi-jumps are built by
-depth-first search with make/unmake, removing each jumped piece as it is
-jumped.
+    diagonal-neighbour tables. Because captures are compulsory, quiet moves
+  are generated only when no capture exists; multi-jumps are built by
+    depth-first search with make/unmake, removing each jumped piece as it is
+  jumped.
 - **Search**: negamax alpha-beta with principal-variation search and
-iterative deepening under a fixed node budget — 22,000 nodes per move
+  iterative deepening under a fixed node budget — 22,000 nodes per move
 early, tapering deterministically by game ply to 11,000 / 6,000 / 2,400.
-A transposition table and killer moves order the search, captures are
-ordered by chain length, and quiescence is by capture extension, so a
-leaf is never a position with a capture pending. The 40-ply draw and the
-400-ply cap are scored inside the search, and a lone legal move is played
-at once.
+  A transposition table and killer moves order the search, captures are
+  ordered by chain length, and quiescence is by capture extension, so a
+  leaf is never a position with a capture pending. The 40-ply draw and the
+  400-ply cap are scored inside the search, and a lone legal move is played
+  at once.
 - **Evaluation** from Black's point of view, flipped by negamax: man 100,
 king 225, advancement and centre piece-square terms for men, centre terms
-for kings, and a material term that is amplified as pieces come off the
-board.
+    for kings, and a material term that is amplified as pieces come off the
+  board.
 - **Determinism**: the search counts nodes and never reads a clock, and
-there is no randomness anywhere, so the same position always produces the
-same move and final trials replay byte for byte. The driver verifies
-every chosen move against the env's `legal_moves` before posting it.
+  there is no randomness anywhere, so the same position always produces the
+  same move and final trials replay byte for byte. The driver verifies
+  every chosen move against the env's `legal_moves` before posting it.
 
 ## Local test results
 
